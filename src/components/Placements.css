@@ -1,0 +1,235 @@
+/* Stats */
+.place-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  margin-bottom: 48px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.place-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.place-stat:last-child {
+  border-right: none;
+}
+
+.place-stat:hover {
+  background: var(--glass-bg);
+}
+
+.place-stat__v {
+  font-family: var(--ff-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.place-stat__l {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--grey-700);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+/* Body */
+.place-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+.place-img {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.place-img img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background-color: #f8f8f8;
+}
+
+.place-img__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* Achievers */
+.place-achievers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achiever-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.achiever-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  border: 1px solid var(--border-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--grey-300);
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.achiever-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.achiever-card__name {
+  font-family: var(--ff-sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.achiever-card__company {
+  font-size: 0.8125rem;
+  color: var(--grey-500);
+}
+
+.achiever-card__meta {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  color: var(--grey-700);
+}
+
+.achiever-card__pkg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.achiever-card__pkg-val {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.achiever-card__pkg-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: var(--grey-700);
+  text-transform: uppercase;
+}
+
+/* Recruiters marquee */
+.recruiters {
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+}
+
+.recruiters__track-wrap {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+  mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+}
+
+.recruiters__track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.recruiter-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.recruiter-chip:hover {
+  border-color: var(--border-md);
+  background: var(--glass-bg);
+}
+
+.recruiter-chip__img {
+  height: 64px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+
+.recruiter-chip__name {
+  font-family: var(--ff-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--grey-700);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.recruiter-chip:hover .recruiter-chip__name {
+  color: var(--grey-300);
+}
+
+@media (max-width: 900px) {
+  .place-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .place-stat:nth-child(2) {
+    border-right: none;
+  }
+
+  .place-stat:nth-child(3),
+  .place-stat:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+
+  .place-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .place-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
